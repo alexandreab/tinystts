@@ -1,0 +1,21 @@
+# build artifacts
+/target/
+/result/
+
+# python
+.venv/
+.venv-fixtures/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local env
+.env
+
+# model weights (never committed; provisioned into ./models/<service>)
+/models/tinyasr/*
+!/models/tinyasr/.gitkeep
+/models/paradee/*
+!/models/paradee/.gitkeep
+*.part
+*.tmp

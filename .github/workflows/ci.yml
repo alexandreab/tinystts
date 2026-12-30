@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: Rust fmt / clippy / tests (Debian trixie, espeak-ng 1.52)
+    runs-on: ubuntu-latest
+    container: debian:trixie-slim
+    steps:
+      - name: Install build prerequisites
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential git curl ca-certificates libespeak-ng1 espeak-ng-data
+          rm -rf /var/lib/apt/lists/*
+      - uses: actions/checkout@v4
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo fmt
+        run: cargo fmt --all -- --check
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: cargo test (unit + protocol + golden G2P; real-model tests skip without models)
+        run: cargo test --workspace
+      - name: Provision pinned models into workspace tree
+        run: |
+          MODELS_DIR=$PWD/models/tinyasr cargo run --release -p wyoming-tinyasr -- --fetch-models
+          MODELS_DIR=$PWD/models/paradee cargo run --release -p wyoming-paradee -- --fetch-models
+      - name: cargo test --release (includes real-model tests)
+        run: cargo test --release --workspace
+
+  licenses:
+    name: Dependency + license check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check
+          arguments: --all-features
+
+  compose:
+    name: docker compose config validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f compose.yaml config -q

@@ -1,0 +1,98 @@
+{
+  "espeak_version": "1.52.0",
+  "language": "pt-br",
+  "cases": [
+    {
+      "text": "Acenda a luz da sala.",
+      "phonemes": "ˌasˈAŋdæ a lˈuz da sˈalæ."
+    },
+    {
+      "text": "Desligue o ar-condicionado.",
+      "phonemes": "dˌezlˈiɡj u ˈarkˌoŋʤisˌionˈadʊ."
+    },
+    {
+      "text": "Qual é a temperatura do quarto?",
+      "phonemes": "kwˈW ɛ a tˌAmpeɾatˈuɾæ dʊ kwˈaɾətʊ?"
+    },
+    {
+      "text": "Olá, como você está?",
+      "phonemes": "olˈa, kˌomʊ vosˌe estˌa?"
+    },
+    {
+      "text": "Bom dia!",
+      "phonemes": "bˈoŋ ʤˈiæ!"
+    },
+    {
+      "text": "Boa noite.",
+      "phonemes": "bˈoæ nˈoɪʧy."
+    },
+    {
+      "text": "Por favor, aumente o volume da música.",
+      "phonemes": "por favˈor, ˌWmˈAŋʧj ʊ vˌolˈumy da mˈuzikæ."
+    },
+    {
+      "text": "Feche as cortinas e apague a luz da cozinha.",
+      "phonemes": "fˈɛʃj as kˌoɾəʧˈinæz i ˌapˈaɡj a lˈuz da kˌozˈiɲæ."
+    },
+    {
+      "text": "Ação, coração, não, avião, mamãe, pão.",
+      "phonemes": "asˈɐ̃ʊ̃, kˌoɾasˈɐ̃ʊ̃, nˈɐ̃ʊ̃, ˌaviˈɐ̃ʊ̃, mˌæmˈɐ̃y, pˈɐ̃ʊ̃."
+    },
+    {
+      "text": "O rato roeu a roupa do rei de Roma.",
+      "phonemes": "ʊ xˈatʊ xoˈeʊ a xˈowpæ dʊ xˈA ʤy xˈomæ."
+    },
+    {
+      "text": "Três pratos de trigo para três tigres tristes.",
+      "phonemes": "trˈes prˈatʊz ʤy trˈiɡʊ pˌaɾæ trˈes ʧˈiɡrys trˈisʧys."
+    },
+    {
+      "text": "São Paulo, Rio de Janeiro, Belo Horizonte e Salvador.",
+      "phonemes": "sɐ̃ʊ̃ pˈWlʊ, xˈiʊ ʤy ʒˌænˈAɾʊ, bˈɛlw ˌoɾizˈoŋʧj i sˌWvadˈor."
+    },
+    {
+      "text": "Ligue a televisão e coloque no canal sete.",
+      "phonemes": "lˈiɡj a tˌelevizˈɐ̃ʊ̃ i kˌolˈɔky nʊ kɐ̃nˈW sˈɛʧy."
+    },
+    {
+      "text": "Choveu muito ontem à noite.",
+      "phonemes": "ʃovˈeʊ mwˈiŋtw ˈoŋtAŋ ˌaː nˈoɪʧy."
+    },
+    {
+      "text": "O menino correu pela praia ao amanhecer.",
+      "phonemes": "ʊ mˌenˈinʊ koxˈeʊ pˈelæ prˈIæ W ˌæmɐ̃ɲesˈer."
+    },
+    {
+      "text": "Amanhã eu vou ao mercado comprar frutas.",
+      "phonemes": "ˌæmɐ̃ɲˈɐ̃ eʊ vow W mˌeɾəkˈadʊ komprˈar frˈutæs."
+    },
+    {
+      "text": "Ele disse: «tudo bem» (eu acho).",
+      "phonemes": "ˌely ʤˈisy: “tˈudʊ bˈAŋ” (eʊ ˈaʃʊ)."
+    },
+    {
+      "text": "Xícara, ônibus, lâmpada, pêssego, você, índio.",
+      "phonemes": "ʃˈikæɾæ, ˈonibus, lˈɐ̃mpædæ, pˈeseɡʊ, vosˈe, ˈiŋʤjʊ."
+    },
+    {
+      "text": "Primeiro, segundo; terceiro: quarto?",
+      "phonemes": "prˌimˈAɾʊ, sˌeɡˈũŋdʊ; tˌeɾəsˈAɾʊ: kwˈaɾətʊ?"
+    },
+    {
+      "text": "Palavras com hífen como guarda-chuva e bem-estar.",
+      "phonemes": "pˌalˈavræs koŋ ˈifAŋ kˌomʊ ɡwˈaɾədæʃˈuvæ i bˈAŋestˌar."
+    },
+    {
+      "text": "Casa",
+      "phonemes": "kˈazæ"
+    },
+    {
+      "text": "   espaços   em volta   ",
+      "phonemes": "ˌespˈasʊz ˈAŋ vˈɔltæ"
+    },
+    {
+      "text": "!!!",
+      "phonemes": "!!!"
+    }
+  ]
+}

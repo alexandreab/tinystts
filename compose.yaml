@@ -1,0 +1,85 @@
+services:
+  tinyasr:
+    build:
+      context: .
+      dockerfile: tinyasr/Dockerfile
+    image: wyoming-light-voice/tinyasr:local
+    container_name: wyoming-tinyasr
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      - "${TINYASR_PORT:-10300}:10300"
+    volumes:
+      - ./models/tinyasr:/models
+    environment:
+      LANGUAGE: ${STT_LANGUAGE:-pt-BR}
+      THREADS: ${THREADS:-2}
+      BEAM: ${BEAM:-4}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      AUTO_DOWNLOAD: ${AUTO_DOWNLOAD:-true}
+      MAX_CONNECTIONS: ${MAX_CONNECTIONS:-4}
+      QUEUE_DEPTH: ${QUEUE_DEPTH:-2}
+      QUEUE_TIMEOUT: ${QUEUE_TIMEOUT:-20}
+      MAX_AUDIO_SECONDS: ${MAX_AUDIO_SECONDS:-60}
+      REQUEST_TIMEOUT: ${REQUEST_TIMEOUT:-30}
+      BIND_ADDR: ${BIND_ADDR:-0.0.0.0}
+    healthcheck:
+      test: ["CMD", "/app/wyoming-tinyasr", "--healthcheck"]
+      interval: 30s
+      timeout: 5s
+      start_period: 25s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Resource limit examples (Docker Compose v2 honours these; tune for your board):
+    # mem_limit: 512m
+    # cpus: 1.0
+    # security_opt: ["no-new-privileges:true"]
+    # read_only: true
+    # tmpfs: [/tmp]
+
+  paradee:
+    build:
+      context: .
+      dockerfile: paradee/Dockerfile
+    image: wyoming-light-voice/paradee:local
+    container_name: wyoming-paradee
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      - "${PARADEE_PORT:-10200}:10200"
+    volumes:
+      - ./models/paradee:/models
+    environment:
+      THREADS: ${THREADS:-2}
+      VOICES: ${VOICES:-pf_dora,pm_alex}
+      VOICE: ${VOICE:-pf_dora}
+      SPEED: ${SPEED:-1.0}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      AUTO_DOWNLOAD: ${AUTO_DOWNLOAD:-true}
+      MAX_CONNECTIONS: ${MAX_CONNECTIONS:-4}
+      QUEUE_DEPTH: ${QUEUE_DEPTH:-2}
+      QUEUE_TIMEOUT: ${QUEUE_TIMEOUT:-20}
+      MAX_TEXT_CHARS: ${MAX_TEXT_CHARS:-1000}
+      CHUNK_SAMPLES: ${CHUNK_SAMPLES:-2048}
+      REQUEST_TIMEOUT: ${REQUEST_TIMEOUT:-30}
+      BIND_ADDR: ${BIND_ADDR:-0.0.0.0}
+    healthcheck:
+      test: ["CMD", "/app/wyoming-paradee", "--healthcheck"]
+      interval: 30s
+      timeout: 5s
+      start_period: 25s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # mem_limit: 384m
+    # cpus: 1.0
+    # security_opt: ["no-new-privileges:true"]
+    # read_only: true
+    # tmpfs: [/tmp]

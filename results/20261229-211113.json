@@ -1,0 +1,158 @@
+{
+  "metadata": {
+    "timestamp": "2026-12-30T00:10:40.949747+00:00",
+    "arch": "x86_64",
+    "platform": "Linux-6.12.122+deb13-amd64-x86_64-with-glibc2.41",
+    "cpu_model": "Intel(R) Xeon(R) CPU E5-2630L v3 @ 1.80GHz",
+    "cpu_count": 16,
+    "mem_total_bytes": 33490604032,
+    "kernel": "6.12.122+deb13-amd64",
+    "docker_version": "podman version 5.4.2",
+    "runtime": "5.4.2",
+    "ort_crate_version": "2.0.0-rc.15",
+    "espeak_ng_version": "1.52.0",
+    "threads_env": "2",
+    "profiles": [
+      "release"
+    ],
+    "models": {
+      "tinyasr": [
+        {
+          "dest": "en-es-it-pt.tzf",
+          "size_expected": 32201841,
+          "sha256": "93d31b5893148bc52012611ad0075fd84d1b51eee5b32bac8fca39fa1c8afdf3"
+        },
+        {
+          "dest": "silero_vad.onnx",
+          "size_expected": 1936861,
+          "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
+        }
+      ],
+      "paradee": [
+        {
+          "dest": "paradee_dora_int8.onnx",
+          "size_expected": 8456320,
+          "sha256": "2020d311195a3a73d2db8cf3e1637c92a1192cfee28766bd36fc1b6971d38e06"
+        },
+        {
+          "dest": "paradee_alex_int8.onnx",
+          "size_expected": 8461438,
+          "sha256": "936510430f3c68d2965f610ffb0bb85583335cdc7f5652ca7de07aabd91f06b2"
+        },
+        {
+          "dest": "config.json",
+          "size_expected": 1796,
+          "sha256": "b1d8b7ee7f1ab065420d0d695b90b3b085605fb2a99f71b1eda31e91410388b9"
+        }
+      ]
+    }
+  },
+  "label": "amd64 dev host (podman, fresh restart)",
+  "measurements": {
+    "sizes": {
+      "stt_image_bytes": 89050126,
+      "tts_image_bytes": 151542136,
+      "stt_models_bytes": 39127672,
+      "tts_models_bytes": 16919554,
+      "total_runtime_assets_bytes": 296639488
+    },
+    "idle": {
+      "stt": {
+        "rss": {
+          "cgroup_memory_bytes": 53739520,
+          "proc_vm_rss_bytes": 57176064,
+          "docker_stats_mem_bytes": 52870000
+        },
+        "idle_cpu_seconds_over_10s": 0.0
+      },
+      "tts": {
+        "rss": {
+          "cgroup_memory_bytes": 75010048,
+          "proc_vm_rss_bytes": 98734080,
+          "docker_stats_mem_bytes": 73920000
+        },
+        "idle_cpu_seconds_over_10s": 0.0
+      }
+    },
+    "startup_seconds": {
+      "stt": 1.4554929020005147,
+      "tts": 2.930439286999899
+    },
+    "stt": {
+      "fixture": "stt_synth/phr1.wav",
+      "expected": "Acenda a luz da sala.",
+      "transcript": "Acenda a luz da sala.",
+      "audio_seconds": 1.75,
+      "latency_after_end_of_speech_s": [
+        0.17469878900010372,
+        0.16910916899996664,
+        0.16559171600056288
+      ],
+      "median_latency_s": 0.16910916899996664,
+      "rtf": 0.09663381085712379,
+      "peak_memory_bytes_after": 66412544,
+      "rss_after": {
+        "cgroup_memory_bytes": 65597440,
+        "proc_vm_rss_bytes": 69099520,
+        "docker_stats_mem_bytes": 64650000
+      },
+      "human_fixture": {
+        "fixture": "stt_human/fleurs_1.wav",
+        "audio_seconds": 7.14,
+        "median_latency_s": 0.24436526599947683,
+        "rtf": 0.03422482717079508,
+        "transcript": "O gabinete do governador afirmou que 19 dos feridos eram agentes policiais.",
+        "expected": "O gabinete do governador afirmou que 19 dos feridos eram agentes policiais."
+      }
+    },
+    "tts": {
+      "phrase": "A temperatura atual é de 27,5 graus Celsius.",
+      "audio_seconds": 4.2,
+      "time_to_first_chunk_s": [
+        0.18861603299956187,
+        0.1576308670000799,
+        0.15410476399938489
+      ],
+      "total_s": [
+        0.231012047999684,
+        0.15932986200004962,
+        0.19833716799985268
+      ],
+      "median_time_to_first_chunk_s": 0.1576308670000799,
+      "median_total_s": 0.19833716799985268,
+      "rtf": 0.04722313523806016,
+      "peak_memory_bytes_after": 258347008,
+      "rss_after": {
+        "cgroup_memory_bytes": 257437696,
+        "proc_vm_rss_bytes": 280870912,
+        "docker_stats_mem_bytes": 255700000
+      }
+    },
+    "repeated_requests": {
+      "stt_20": {
+        "wall_s": 3.7059003220001614,
+        "mean_latency_s": 0.1835468270000092,
+        "container_cpu_seconds": 6.134866,
+        "cpu_utilization": 1.6554320048977649,
+        "rss_after": {
+          "cgroup_memory_bytes": 67768320,
+          "proc_vm_rss_bytes": 71258112,
+          "docker_stats_mem_bytes": 66810000
+        },
+        "peak_memory_bytes": 73306112
+      },
+      "tts_20": {
+        "wall_s": 1.2557235980002588,
+        "mean_total_s": 0.06189572440002848,
+        "container_cpu_seconds": 1.807646,
+        "cpu_utilization": 1.4395253882929957,
+        "rss_after": {
+          "cgroup_memory_bytes": 257454080,
+          "proc_vm_rss_bytes": 280887296,
+          "docker_stats_mem_bytes": 255700000
+        },
+        "peak_memory_bytes": 258469888
+      }
+    }
+  }
+}

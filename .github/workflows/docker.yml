@@ -1,0 +1,73 @@
+name: docker
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  buildx:
+    name: Buildx ${{ matrix.service }} (linux/amd64 + linux/arm64)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [tinyasr, paradee]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up QEMU (for arm64 cross-build)
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build (and push on main/tags)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.service }}/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: |
+            ghcr.io/${{ github.repository }}/${{ matrix.service }}:${{ github.sha }}
+            ghcr.io/${{ github.repository }}/${{ matrix.service }}:latest
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
+
+  smoke-amd64:
+    name: Smoke + integration tests (amd64, native)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Build images and start stack
+        run: docker compose up -d --build
+      - name: Wait healthy and run integration tests
+        run: ./scripts/smoke-test.sh --no-build
+      - name: Upload logs on failure
+        if: failure()
+        run: docker compose logs --tail 200 || true
+      - name: Benchmark (amd64)
+        run: ./scripts/benchmark.sh --label "CI ubuntu-latest amd64"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: results/
+
+  # ARM64 runtime validation is NOT performed here: the arm64 images are cross-built above and
+  # native/emulated runtime verification is left to the user's ARM64 hardware (documented in
+  # README.md and docs/benchmarking.md). Emulated smoke testing could be added with QEMU, but the
+  # results would not represent real low-power ARM64 performance.

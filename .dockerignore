@@ -1,0 +1,14 @@
+.git
+.venv
+.venv-fixtures
+target
+results
+models/*
+!models/manifest.json
+tests
+docs
+scripts
+.github
+prompt.md
+*.md
+!README.md

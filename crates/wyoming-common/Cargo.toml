@@ -1,0 +1,23 @@
+[package]
+name = "wyoming-common"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared runtime for the wyoming-light-voice services: server loop, queue, provisioning, healthcheck"
+
+[dependencies]
+wyoming-protocol = { path = "../wyoming-protocol" }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+log.workspace = true
+env_logger.workspace = true
+sha2.workspace = true
+flate2.workspace = true
+ureq.workspace = true
+rustls.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "io-util", "net", "time"] }
+tempfile.workspace = true

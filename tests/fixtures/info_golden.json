@@ -1,0 +1,84 @@
+{
+  "asr": [
+    {
+      "name": "wyoming-tinyasr",
+      "attribution": {
+        "name": "dkaraush/tinyasr",
+        "url": "https://github.com/dkaraush/tinyasr"
+      },
+      "installed": true,
+      "description": "TinyASR INT4 on-device speech recognition",
+      "version": "0.1.0",
+      "models": [
+        {
+          "name": "tinyasr-en-es-it-pt",
+          "attribution": {
+            "name": "TelegramMessenger/TinyASR",
+            "url": "https://huggingface.co/TelegramMessenger/TinyASR"
+          },
+          "installed": true,
+          "description": "TinyASR multilingual en/es/it/pt (int4)",
+          "version": "0b8ad96c",
+          "languages": [
+            "pt-BR",
+            "en-US",
+            "es-ES",
+            "it-IT"
+          ]
+        }
+      ],
+      "supports_transcript_streaming": false,
+      "requires_external_vad": true,
+      "prefers_auto_gain_enabled": false,
+      "prefers_noise_reduction_enabled": false
+    }
+  ],
+  "tts": [
+    {
+      "name": "wyoming-paradee",
+      "attribution": {
+        "name": "eraldohug/Paradee-8M-PtBr",
+        "url": "https://huggingface.co/eraldohug/Paradee-8M-PtBr"
+      },
+      "installed": true,
+      "description": "Paradee-8M pt-BR text-to-speech",
+      "version": "0.1.0",
+      "voices": [
+        {
+          "name": "pf_dora",
+          "attribution": {
+            "name": "eraldohug/Paradee-8M-PtBr",
+            "url": "https://huggingface.co/eraldohug/Paradee-8M-PtBr"
+          },
+          "installed": true,
+          "description": "Paradee-8M int8 female voice",
+          "version": "413c93ca",
+          "languages": [
+            "pt-BR"
+          ],
+          "speakers": null
+        },
+        {
+          "name": "pm_alex",
+          "attribution": {
+            "name": "eraldohug/Paradee-8M-PtBr",
+            "url": "https://huggingface.co/eraldohug/Paradee-8M-PtBr"
+          },
+          "installed": true,
+          "description": "Paradee-8M int8 male voice",
+          "version": "413c93ca",
+          "languages": [
+            "pt-BR"
+          ],
+          "speakers": null
+        }
+      ],
+      "supports_synthesize_streaming": false
+    }
+  ],
+  "handle": [],
+  "intent": [],
+  "wake": [],
+  "mic": [],
+  "snd": []
+}

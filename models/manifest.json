@@ -1,0 +1,51 @@
+{
+  "tinyasr": [
+    {
+      "file": "en-es-it-pt.tzf.gz",
+      "dest": "en-es-it-pt.tzf",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/en-es-it-pt.tzf.gz",
+      "sha256": "7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20",
+      "sha256_final": "93d31b5893148bc52012611ad0075fd84d1b51eee5b32bac8fca39fa1c8afdf3",
+      "size": 32201841,
+      "gz": true
+    },
+    {
+      "file": "silero_vad.onnx.gz",
+      "dest": "silero_vad.onnx",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/silero_vad.onnx.gz",
+      "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
+      "sha256_final": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+      "size": 1936861,
+      "gz": true
+    }
+  ],
+  "paradee": [
+    {
+      "file": "paradee_dora_int8.onnx",
+      "dest": "paradee_dora_int8.onnx",
+      "url": "https://huggingface.co/eraldohug/Paradee-8M-PtBr/resolve/413c93ca4bb77182e5c1962b7a8aded331da8a6a/onnx/paradee_dora_int8.onnx",
+      "sha256": "2020d311195a3a73d2db8cf3e1637c92a1192cfee28766bd36fc1b6971d38e06",
+      "sha256_final": "2020d311195a3a73d2db8cf3e1637c92a1192cfee28766bd36fc1b6971d38e06",
+      "size": 8456320,
+      "gz": false
+    },
+    {
+      "file": "paradee_alex_int8.onnx",
+      "dest": "paradee_alex_int8.onnx",
+      "url": "https://huggingface.co/eraldohug/Paradee-8M-PtBr/resolve/413c93ca4bb77182e5c1962b7a8aded331da8a6a/onnx/paradee_alex_int8.onnx",
+      "sha256": "936510430f3c68d2965f610ffb0bb85583335cdc7f5652ca7de07aabd91f06b2",
+      "sha256_final": "936510430f3c68d2965f610ffb0bb85583335cdc7f5652ca7de07aabd91f06b2",
+      "size": 8461438,
+      "gz": false
+    },
+    {
+      "file": "config.json",
+      "dest": "config.json",
+      "url": "https://huggingface.co/eraldohug/Paradee-8M-PtBr/resolve/413c93ca4bb77182e5c1962b7a8aded331da8a6a/config.json",
+      "sha256": "b1d8b7ee7f1ab065420d0d695b90b3b085605fb2a99f71b1eda31e91410388b9",
+      "sha256_final": "b1d8b7ee7f1ab065420d0d695b90b3b085605fb2a99f71b1eda31e91410388b9",
+      "size": 1796,
+      "gz": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "synthetic": [
+    {
+      "audio": "stt_synth/phr1.wav",
+      "reference_audio": "tts_ref/dora_phr1.wav",
+      "expected": "Acenda a luz da sala.",
+      "speaker": "synthetic (Paradee-8M pf_dora)"
+    },
+    {
+      "audio": "stt_synth/phr2.wav",
+      "reference_audio": "tts_ref/dora_phr2.wav",
+      "expected": "Desligue o ar-condicionado.",
+      "speaker": "synthetic (Paradee-8M pf_dora)"
+    },
+    {
+      "audio": "stt_synth/phr3.wav",
+      "reference_audio": "tts_ref/dora_phr3.wav",
+      "expected": "Qual é a temperatura do quarto?",
+      "speaker": "synthetic (Paradee-8M pf_dora)"
+    },
+    {
+      "audio": "stt_synth/phr4.wav",
+      "reference_audio": "tts_ref/dora_phr4.wav",
+      "expected": "A temperatura atual é de 27,5 graus Celsius.",
+      "speaker": "synthetic (Paradee-8M pf_dora)"
+    },
+    {
+      "audio": "stt_synth/phr5.wav",
+      "reference_audio": "tts_ref/dora_phr5.wav",
+      "expected": "O consumo de energia hoje foi de 12 quilowatts-hora.",
+      "speaker": "synthetic (Paradee-8M pf_dora)"
+    }
+  ],
+  "human": [
+    {
+      "audio": "stt_human/fleurs_1.wav",
+      "expected": "O gabinete do governador afirmou que 19 dos feridos eram agentes policiais.",
+      "speaker": "FLEURS pt_br test, MALE, file 2932522176903992902.wav"
+    },
+    {
+      "audio": "stt_human/fleurs_2.wav",
+      "expected": "Logo após o início das hostilidades, a Grã-Bretanha começou um bloqueio naval à Alemanha.",
+      "speaker": "FLEURS pt_br test, MALE, file 8821974356183732066.wav"
+    }
+  ]
+}

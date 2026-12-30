@@ -1,0 +1,27 @@
+[package]
+name = "wyoming-tinyasr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Wyoming STT server for TinyASR (INT4 Zipformer models)"
+
+[[bin]]
+name = "wyoming-tinyasr"
+path = "src/main.rs"
+
+[lib]
+name = "wyoming_tinyasr"
+path = "src/lib.rs"
+
+[dependencies]
+wyoming-protocol = { path = "../crates/wyoming-protocol" }
+wyoming-common = { path = "../crates/wyoming-common" }
+tinyasr = { git = "https://github.com/dkaraush/tinyasr", rev = "c2e03f26442ab2e4b9e14c3919a85eede2f86d84" }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+log.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "io-util", "net", "time"] }
+tempfile.workspace = true
