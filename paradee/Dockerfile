@@ -4,7 +4,7 @@
 FROM rust:1-slim-trixie AS builder
 WORKDIR /src
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends gcc g++ libc6-dev libespeak-ng1 espeak-ng-data \
+    && apt-get install -y --no-install-recommends gcc g++ libc6-dev git libespeak-ng1 espeak-ng-data \
     && rm -rf /var/lib/apt/lists/*
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
