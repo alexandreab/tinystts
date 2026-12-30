@@ -23,6 +23,11 @@ services:
       MAX_AUDIO_SECONDS: ${MAX_AUDIO_SECONDS:-60}
       REQUEST_TIMEOUT: ${REQUEST_TIMEOUT:-30}
       BIND_ADDR: ${BIND_ADDR:-0.0.0.0}
+    # If container DNS resolution fails (e.g. "Temporary failure in name resolution" on
+    # boards whose host resolver is a local stub), set one or both nameservers:
+    # dns:
+    #   - 192.168.2.1
+    #   - 1.1.1.1
     healthcheck:
       test: ["CMD", "/app/wyoming-tinyasr", "--healthcheck"]
       interval: 30s
@@ -67,6 +72,11 @@ services:
       CHUNK_SAMPLES: ${CHUNK_SAMPLES:-2048}
       REQUEST_TIMEOUT: ${REQUEST_TIMEOUT:-30}
       BIND_ADDR: ${BIND_ADDR:-0.0.0.0}
+    # If container DNS resolution fails (e.g. "Temporary failure in name resolution" on
+    # boards whose host resolver is a local stub), set one or both nameservers:
+    # dns:
+    #   - 192.168.2.1
+    #   - 1.1.1.1
     healthcheck:
       test: ["CMD", "/app/wyoming-paradee", "--healthcheck"]
       interval: 30s
