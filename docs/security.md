@@ -49,7 +49,7 @@ Container properties:
 * non-root runtime users; compose runs them as `${PUID}:${PGID}` (default 1000), the image default
   is uid 10001;
 * no privileged mode, no Docker socket mount, no host networking;
-* minimal `debian:trixie-slim` base images and small static Rust binaries;
+* distroless runtime base images (`gcr.io/distroless/cc-debian13:nonroot`: no shell, no package manager) and small Rust binaries;
 * dependencies pinned: `Cargo.lock`, `models/manifest.json` (HF revisions + SHA-256),
   `tests/integration/requirements.txt`, base image tags.
 

@@ -159,12 +159,27 @@ async fn main() -> ExitCode {
         return ExitCode::from(2);
     }
 
-    // Verify model assets (never downloads here; --fetch-models / entrypoint does).
+    // In-container bootstrap: with AUTO_DOWNLOAD enabled, ensure the pinned model assets are
+    // present (zero network when they already verify). Skipped entirely when AUTO_DOWNLOAD=false.
+    match wyoming_common::config::env_bool("AUTO_DOWNLOAD", true) {
+        Ok(true) => {
+            if let Err(e) = wyoming_common::provision::fetch(SERVICE, &cfg.models_dir, 3) {
+                eprintln!("error: could not provision models: {e}");
+                return ExitCode::from(1);
+            }
+        }
+        Ok(false) => {}
+        Err(e) => {
+            eprintln!("error: invalid configuration: {e}");
+            return ExitCode::from(2);
+        }
+    }
+
     match wyoming_common::provision::missing_or_invalid(SERVICE, &cfg.models_dir) {
         Ok(missing) if !missing.is_empty() => {
             eprintln!(
                 "error: required model assets are missing or invalid in {}: {}\n\
-                 Run `wyoming-paradee --fetch-models` (or start the container with AUTO_DOWNLOAD=true) to provision them, \
+                 Run `wyoming-paradee --fetch-models` (or set AUTO_DOWNLOAD=true) to provision them, \
                  or place the files manually (see models/manifest.json).",
                 cfg.models_dir.display(),
                 missing.join(", ")

@@ -25,8 +25,8 @@ are produced for hardware that was not run (the ARM64 boards below are marked *n
 
 ## Measured results (this build, x86_64)
 
-See the latest `results/*.md` file for the full table. Summary of the run performed during
-implementation is reproduced below (re-run `scripts/benchmark.sh` to refresh):
+See the latest `results/*.md` file for the raw output. Summary of the run performed during
+implementation (distroless runtime images, fresh container restart) is reproduced below:
 
 - host: x86_64 Intel(R) Xeon(R) CPU E5-2630L v3 @ 1.80GHz (16 cpus), 31939.1 MiB RAM, kernel 6.12.122+deb13-amd64
 - runtime: podman version 5.4.2
@@ -34,55 +34,59 @@ implementation is reproduced below (re-run `scripts/benchmark.sh` to refresh):
 
 | metric | value |
 |---|---|
-| STT image size | 84.9 MiB |
-| TTS image size | 144.5 MiB |
+| STT image size | 31.4 MiB |
+| TTS image size | 71.8 MiB |
 | STT models size | 37.3 MiB |
 | TTS models size | 16.1 MiB |
-| Total runtime assets | 282.9 MiB |
-| STT startup (start->healthy) | 1.46 s |
-| TTS startup (start->healthy) | 2.93 s |
-| STT idle RSS (cgroup) | 51.2 MiB |
-| TTS idle RSS (cgroup) | 71.5 MiB |
+| Total runtime assets | 156.7 MiB |
+| STT startup (start->healthy) | 1.33 s |
+| TTS startup (start->healthy) | 2.69 s |
+| STT idle RSS (cgroup) | 51.3 MiB |
+| TTS idle RSS (cgroup) | 69.1 MiB |
 | STT idle CPU (10 s) | 0.00 s |
 | TTS idle CPU (10 s) | 0.00 s |
-| STT latency after end-of-speech (1.75 s phrase) | 169 ms |
-| STT RTF | 0.097 |
-| STT latency (human 7.14 s clip) | 244 ms |
-| STT RTF (human clip) | 0.034 |
-| STT peak memory | 63.3 MiB |
-| TTS time-to-first-chunk | 158 ms |
-| TTS total (4.20 s audio) | 198 ms |
+| STT latency after end-of-speech (1.75 s phrase) | 153 ms |
+| STT RTF | 0.087 |
+| STT latency (human 7.14 s clip) | 219 ms |
+| STT RTF (human clip) | 0.031 |
+| STT peak memory | 63.6 MiB |
+| TTS time-to-first-chunk | 157 ms |
+| TTS total (4.20 s audio) | 199 ms |
 | TTS RTF | 0.047 |
-| TTS peak memory | 246.4 MiB |
-| STT 20 req mean latency | 184 ms |
-| STT 20 req CPU utilization | 1.66 cores |
-| TTS 20 req mean total | 62 ms |
-| TTS 20 req CPU utilization | 1.44 cores |
+| TTS peak memory | 246.8 MiB |
+| STT 20 req mean latency | 155 ms |
+| STT 20 req CPU utilization | 1.64 cores |
+| TTS 20 req mean total | 54 ms |
+| TTS 20 req CPU utilization | 1.57 cores |
 
-Source files: `results/20261229-211113.md` and `.json`. Environment: Debian trixie host
-(kernel 6.12.122), Intel Xeon E5-2630L v3 (16 logical CPUs, 2014-era Haswell server core),
-podman 5.4.2, `THREADS=2`; both containers were freshly restarted before the run.
+Source files: `results/20261229-215451.md` and `.json`. Environment: Debian trixie host
+(kernel 6.12.122), Intel Xeon E5-2630L v3 (16 logical CPUs), podman 5.4.2, `THREADS=2`; both
+containers were freshly restarted before the run.
 
 Reading the numbers:
 
 * **Idle memory** is what the process holds after loading models and serving nothing: STT ~51 MiB,
-  TTS ~72 MiB (cgroup `memory.current`; `/proc/<pid>/status` VmRSS agreed within a few MiB).
-* **Peak memory** is cgroup v2 `memory.peak` after inference: STT ~63 MiB, TTS ~246 MiB. ONNX
+  TTS ~69 MiB (cgroup `memory.current`; `/proc/<pid>/status` VmRSS agreed within a few MiB).
+* **Peak memory** is cgroup v2 `memory.peak` after inference: STT ~64 MiB, TTS ~247 MiB. ONNX
   Runtime creates its CPU memory arena on the first inference and keeps it, so the TTS process
-  sits around 250 MiB after its first synthesis rather than dropping back to 72 MiB.
-* In the earlier run (same host, immediately after the full concurrent e2e suite) TTS resident
-  memory was ~525 MiB before a restart, i.e. ORT's arena can grow under concurrent requests and is
-  not returned to the OS. On a 4 GB board this is acceptable, but cap the container with
+  sits around 250 MiB after its first synthesis rather than dropping back to ~70 MiB.
+* In an earlier run immediately after the full concurrent e2e suite, TTS resident memory was
+  ~525 MiB before a restart, i.e. ORT's arena can grow under concurrent requests and is not
+  returned to the OS. On a 4 GB board this is acceptable, but cap the container with
   `mem_limit: 512m` if needed (see `compose.yaml`).
 * **Startup** is measured from `docker start` to the first successful `--healthcheck`
-  (`describe` → `info`): 1.5 s STT (35 MiB model load) and 2.9 s TTS (two INT8 sessions + espeak).
-* **RTF**: STT 0.034 on a 7.1 s human clip (≈29× realtime with 2 threads), 0.097 on the short
+  (`describe` → `info`): 1.3 s STT (37 MiB model load + checksum) and 2.7 s TTS (two INT8
+  sessions + espeak); the binary itself now performs the `AUTO_DOWNLOAD` bootstrap.
+* **RTF**: STT 0.031 on a 7.1 s human clip (≈32× realtime with 2 threads), 0.087 on the short
   1.75 s synthetic phrase (fixed overhead dominates); TTS 0.047 on a 4.2 s output (≈21× realtime).
-* **CPU**: 20 sequential requests used 1.66 cores (STT) and 1.44 cores (TTS) while running — i.e.
+* **CPU**: 20 sequential requests used 1.64 cores (STT) and 1.57 cores (TTS) while running — i.e.
   ~2 threads are genuinely used, and idle CPU is 0.00 s per 10 s.
-* **Asset footprint**: images 84.9 MiB (STT) / 144.5 MiB (TTS), models 37.3 MiB / 16.1 MiB → 283 MiB
-  total on disk, 315 MiB including the base-layer unpacked view is not counted (image sizes above
-  already include layers).
+* **Asset footprint**: images 31.4 MiB (STT) / 71.8 MiB (TTS), models 37.3 MiB / 16.1 MiB → 157 MiB
+  total. The runtime images moved from `debian:trixie-slim` (previous run: 84.9 / 144.5 MiB) to
+  `gcr.io/distroless/cc-debian13:nonroot` (29.2 MB base, no shell); the TTS image carries espeak-ng
+  and its audio/dbus/X11 shared libraries in `/opt/libs` (`LD_LIBRARY_PATH`) plus pruned espeak data.
+* A prior run of the debian-slim images measured essentially the same latency/memory (STT RTF
+  0.034, TTS RTF 0.047, idle 51/72 MiB, peak 63/246 MiB), so the smaller base cost nothing in speed.
 
 Note on `/models` size: the STT model dir originally also held the `.gz` downloads (69.9 MiB total);
 those are not needed at runtime and were removed, leaving the 37.3 MiB reported here.
@@ -119,9 +123,9 @@ board with other workloads.
 | Paradee-8M int8: ~25–50× realtime on a single CPU thread, 8.46 MB per voice, 24 kHz mono | `eraldohug/Paradee-8M-PtBr` model card |
 
 Our local measurements are consistent with the order of magnitude: the release TinyASR binary
-transcribed a 7.14 s human clip in ~0.25 s with 4 threads (RTF ≈ 0.035, ~28× realtime) and the
-Rust Paradee pipeline reports RTF ≈ 0.06 on the Intel host used for development; exact figures are
-in the results file.
+transcribed a 7.14 s human clip in ~0.22 s with 2 threads (RTF ≈ 0.031, ~32× realtime) and the
+Rust Paradee pipeline measures RTF ≈ 0.047 on the Intel host used for development; exact figures
+are in the results file.
 
 ## Optional baselines
 

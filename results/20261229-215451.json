@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "timestamp": "2026-12-30T00:10:40.949747+00:00",
+    "timestamp": "2026-12-30T00:54:19.998081+00:00",
     "arch": "x86_64",
     "platform": "Linux-6.12.122+deb13-amd64-x86_64-with-glibc2.41",
     "cpu_model": "Intel(R) Xeon(R) CPU E5-2630L v3 @ 1.80GHz",
@@ -47,36 +47,36 @@
       ]
     }
   },
-  "label": "amd64 dev host (podman, fresh restart)",
+  "label": "amd64 dev host (podman, distroless images)",
   "measurements": {
     "sizes": {
-      "stt_image_bytes": 89050126,
-      "tts_image_bytes": 151542136,
+      "stt_image_bytes": 32913812,
+      "tts_image_bytes": 75320477,
       "stt_models_bytes": 39127672,
       "tts_models_bytes": 16919554,
-      "total_runtime_assets_bytes": 296639488
+      "total_runtime_assets_bytes": 164281515
     },
     "idle": {
       "stt": {
         "rss": {
-          "cgroup_memory_bytes": 53739520,
-          "proc_vm_rss_bytes": 57176064,
-          "docker_stats_mem_bytes": 52870000
+          "cgroup_memory_bytes": 53813248,
+          "proc_vm_rss_bytes": 57450496,
+          "docker_stats_mem_bytes": 52940000
         },
         "idle_cpu_seconds_over_10s": 0.0
       },
       "tts": {
         "rss": {
-          "cgroup_memory_bytes": 75010048,
-          "proc_vm_rss_bytes": 98734080,
-          "docker_stats_mem_bytes": 73920000
+          "cgroup_memory_bytes": 72458240,
+          "proc_vm_rss_bytes": 96612352,
+          "docker_stats_mem_bytes": 71370000
         },
         "idle_cpu_seconds_over_10s": 0.0
       }
     },
     "startup_seconds": {
-      "stt": 1.4554929020005147,
-      "tts": 2.930439286999899
+      "stt": 1.326975345999017,
+      "tts": 2.692554449000454
     },
     "stt": {
       "fixture": "stt_synth/phr1.wav",
@@ -84,23 +84,23 @@
       "transcript": "Acenda a luz da sala.",
       "audio_seconds": 1.75,
       "latency_after_end_of_speech_s": [
-        0.17469878900010372,
-        0.16910916899996664,
-        0.16559171600056288
+        0.1526073599998199,
+        0.1526232579999487,
+        0.15091596199999913
       ],
-      "median_latency_s": 0.16910916899996664,
-      "rtf": 0.09663381085712379,
-      "peak_memory_bytes_after": 66412544,
+      "median_latency_s": 0.1526073599998199,
+      "rtf": 0.08720420571418279,
+      "peak_memory_bytes_after": 66650112,
       "rss_after": {
-        "cgroup_memory_bytes": 65597440,
-        "proc_vm_rss_bytes": 69099520,
-        "docker_stats_mem_bytes": 64650000
+        "cgroup_memory_bytes": 65781760,
+        "proc_vm_rss_bytes": 69308416,
+        "docker_stats_mem_bytes": 64840000
       },
       "human_fixture": {
         "fixture": "stt_human/fleurs_1.wav",
         "audio_seconds": 7.14,
-        "median_latency_s": 0.24436526599947683,
-        "rtf": 0.03422482717079508,
+        "median_latency_s": 0.21949332099939056,
+        "rtf": 0.030741361484508484,
         "transcript": "O gabinete do governador afirmou que 19 dos feridos eram agentes policiais.",
         "expected": "O gabinete do governador afirmou que 19 dos feridos eram agentes policiais."
       }
@@ -109,49 +109,49 @@
       "phrase": "A temperatura atual é de 27,5 graus Celsius.",
       "audio_seconds": 4.2,
       "time_to_first_chunk_s": [
-        0.18861603299956187,
-        0.1576308670000799,
-        0.15410476399938489
+        0.1957265870005358,
+        0.15693993999957456,
+        0.1509540700008074
       ],
       "total_s": [
-        0.231012047999684,
-        0.15932986200004962,
-        0.19833716799985268
+        0.1994024100004026,
+        0.19954092699845205,
+        0.1547120739996899
       ],
-      "median_time_to_first_chunk_s": 0.1576308670000799,
-      "median_total_s": 0.19833716799985268,
-      "rtf": 0.04722313523806016,
-      "peak_memory_bytes_after": 258347008,
+      "median_time_to_first_chunk_s": 0.15693993999957456,
+      "median_total_s": 0.1994024100004026,
+      "rtf": 0.04747676428581014,
+      "peak_memory_bytes_after": 258756608,
       "rss_after": {
-        "cgroup_memory_bytes": 257437696,
-        "proc_vm_rss_bytes": 280870912,
-        "docker_stats_mem_bytes": 255700000
+        "cgroup_memory_bytes": 257732608,
+        "proc_vm_rss_bytes": 281288704,
+        "docker_stats_mem_bytes": 256000000
       }
     },
     "repeated_requests": {
       "stt_20": {
-        "wall_s": 3.7059003220001614,
-        "mean_latency_s": 0.1835468270000092,
-        "container_cpu_seconds": 6.134866,
-        "cpu_utilization": 1.6554320048977649,
+        "wall_s": 3.149942480999016,
+        "mean_latency_s": 0.15539993214988498,
+        "container_cpu_seconds": 5.177583,
+        "cpu_utilization": 1.6437071569503423,
         "rss_after": {
-          "cgroup_memory_bytes": 67768320,
-          "proc_vm_rss_bytes": 71258112,
-          "docker_stats_mem_bytes": 66810000
+          "cgroup_memory_bytes": 67665920,
+          "proc_vm_rss_bytes": 71184384,
+          "docker_stats_mem_bytes": 66720000
         },
-        "peak_memory_bytes": 73306112
+        "peak_memory_bytes": 73773056
       },
       "tts_20": {
-        "wall_s": 1.2557235980002588,
-        "mean_total_s": 0.06189572440002848,
-        "container_cpu_seconds": 1.807646,
-        "cpu_utilization": 1.4395253882929957,
+        "wall_s": 1.0996824680005375,
+        "mean_total_s": 0.05408467009992819,
+        "container_cpu_seconds": 1.730517,
+        "cpu_utilization": 1.5736515315611581,
         "rss_after": {
-          "cgroup_memory_bytes": 257454080,
-          "proc_vm_rss_bytes": 280887296,
-          "docker_stats_mem_bytes": 255700000
+          "cgroup_memory_bytes": 257748992,
+          "proc_vm_rss_bytes": 281305088,
+          "docker_stats_mem_bytes": 256000000
         },
-        "peak_memory_bytes": 258469888
+        "peak_memory_bytes": 258772992
       }
     }
   }

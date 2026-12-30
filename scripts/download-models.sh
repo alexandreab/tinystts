@@ -20,7 +20,7 @@ docker compose build "${SERVICES[@]}"
 
 for svc in "${SERVICES[@]}"; do
   echo "==> provisioning models for $svc"
-  # The compose service's entrypoint passes explicit arguments straight to the binary.
+  # Compose passes explicit arguments straight to the container binary (overrides the default --serve CMD).
   docker compose run --rm --no-deps "$svc" --fetch-models
 done
 

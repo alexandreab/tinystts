@@ -548,6 +548,9 @@ tool output:
 | Explicit compose `healthcheck:` blocks added | podman OCI image format drops Dockerfile `HEALTHCHECK`; compose-level healthcheck works on Docker and podman | `compose.yaml`; `test_compose_services_running_and_healthy` |
 | `paradee/Dockerfile` builder installs `g++` (libstdc++ dev) | static ORT links `-lstdc++` | successful `podman build` of the TTS image |
 | `models/*` dockerignore rule uses `models/*` + `!models/manifest.json` and Dockerfiles copy the manifest | compile-time `include_str!` of the manifest | successful image builds |
+| Runtime base `debian:trixie-slim` replaced by `gcr.io/distroless/cc-debian13:nonroot`; shell entrypoint scripts removed, `AUTO_DOWNLOAD` bootstrap moved into `--serve`; TTS libs copied to `/opt/libs` + `LD_LIBRARY_PATH`, espeak data to `/opt/espeak-data` | `prompt.md` "prefer the smallest practical runtime / minimal runtime images": debian slim was 82 MB of the 89 MB STT image | images 89.1→31.4 MiB (STT) and 152→71.8 MiB (TTS); 16/16 non-network + 2/2 network tests still pass; benchmark refreshed (`results/20261229-215451.*`) |
+| `RUN --mount=type=cache` removed from Dockerfiles | legacy Docker engines without BuildKit fail with "the --mount option requires BuildKit" (reported by user building on a NanoPi M5) | `podman build` of both updated Dockerfiles succeeds; no BuildKit-only instructions remain |
+| Integration tests inspect `Config.User` instead of `docker exec id -u`, `wait_healthy` uses `--healthcheck` only | distroless images have no shell/`id` | `tests/integration/run.sh -m "not network"`: 16 passed |
 
 Verification results (real runs, 2026-12-29/30, amd64 host, podman 5.4.2):
 
@@ -560,8 +563,10 @@ Verification results (real runs, 2026-12-29/30, amd64 host, podman 5.4.2):
   errors, concurrency; docker CLI offline start/graceful shutdown/missing-models error; compose health, non-root).
 * `tests/integration/run.sh -m network`: **2 passed** (provisioning from empty models dir inside containers,
   checksum verification, offline restart).
-* `scripts/benchmark.sh`: results in `results/20261229-211113.{json,md}`, summarised in `docs/benchmarking.md`
-  and `README.md` (STT RTF 0.034, TTS RTF 0.047, idle 51 / 72 MiB, peak 63 / 246 MiB, total assets 283 MiB).
+* `scripts/benchmark.sh`: results in `results/20261229-215451.{json,md}` (distroless images), summarised in
+  `docs/benchmarking.md` and `README.md` (images 31.4 / 71.8 MiB, total assets 157 MiB, STT RTF 0.031,
+  TTS RTF 0.047, idle 51 / 69 MiB, peak 64 / 247 MiB; a pre-distroless run gave the same speed with
+  89 / 152 MiB images).
 * `MODELS_DIR=… ./wyoming-{tinyasr,paradee} --fetch-models`: real HTTPS download, checksum verified,
   second run "present, checksum ok" with no network.
 * Not verified here: runtime on ARM64 hardware (no board/QEMU), live Home Assistant instance, CI workflows

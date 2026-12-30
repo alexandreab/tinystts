@@ -112,12 +112,20 @@ final delivery report.
 
 | Asset | Size |
 |---|---|
-| STT image / models | 84.9 MiB / 37.3 MiB |
-| TTS image / models | 144.5 MiB / 16.1 MiB |
-| Startup to healthy | 1.5 s STT, 2.9 s TTS |
-| Idle RSS / post-inference peak | 51 → 63 MiB STT; 72 → 246 MiB TTS |
-| STT RTF (7.14 s human clip) | 0.034 (≈29× realtime, 244 ms) |
-| TTS RTF (4.20 s output) | 0.047 (≈21× realtime, 158 ms to first chunk) |
+| STT image / models | 31.4 MiB / 37.3 MiB |
+| TTS image / models | 71.8 MiB / 16.1 MiB |
+| Total runtime assets | 156.7 MiB |
+| Startup to healthy | 1.3 s STT, 2.7 s TTS |
+| Idle RSS / post-inference peak | 51 → 64 MiB STT; 69 → 247 MiB TTS |
+| STT RTF (7.14 s human clip) | 0.031 (≈32× realtime, 219 ms) |
+| TTS RTF (4.20 s output) | 0.047 (≈21× realtime, 157 ms to first chunk) |
+
+Runtime images are based on `gcr.io/distroless/cc-debian13:nonroot` (~29 MB: glibc, libgcc_s,
+libstdc++, no shell): the 3.7 MB STT binary sits on that directly, and the TTS image adds the
+espeak-ng shared libraries plus pruned espeak data (~1.8 MB). The earlier `debian:trixie-slim`
+runtime (89.1 MB STT / 152 MB TTS) was replaced. Multi-stage builder is `rust:1-slim-trixie`; the
+Dockerfiles use no BuildKit-only features (`RUN --mount`), so plain `docker build` and old Docker
+versions work on ARM boards too.
 
 Full table and caveats in [docs/benchmarking.md](docs/benchmarking.md).
 

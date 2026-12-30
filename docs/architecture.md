@@ -92,8 +92,8 @@ voices, models), `transcribe`/`transcript`, `synthesize`, `audio-start/chunk/sto
 
 | Component | Resident (measured, see docs/benchmarking.md) |
 |---|---|
-| TinyASR models (INT4) + VAD | idle 51 MiB, peak 63 MiB with 60 s max audio budget |
-| Paradee (2 × 8.5 MB int8 sessions + ORT runtime + espeak tables) | idle 72 MiB, ~246 MiB after first inference (ORT arena retained), ~525 MiB worst case observed after concurrent load |
+| TinyASR models (INT4) + VAD | idle 51 MiB, peak 64 MiB (60 s max audio budget) |
+| Paradee (2 × 8.5 MB int8 sessions + ORT runtime + espeak tables) | idle 69 MiB, ~247 MiB after first inference (ORT arena retained), ~525 MiB worst case observed after concurrent load |
 | Idle CPU | zero polling: tokio parks on epoll; no timers, no background threads besides the sleeping inference worker |
 
 ## Decisions and rejected alternatives
@@ -111,6 +111,20 @@ voices, models), `transcribe`/`transcript`, `synthesize`, `audio-start/chunk/sto
   only feed streaming transcript events that HA does not consume today.
 * **No resampler**: HA always sends 16 kHz mono s16; rejecting other rates with a clear error is
   simpler and more predictable than resampling on a low-power CPU.
+* **Distroless runtime images**: `gcr.io/distroless/cc-debian13:nonroot` (29 MB: glibc, libgcc_s,
+  libstdc++, no shell) replaces `debian:trixie-slim` (82 MB) on both services. STT image: 91 MB →
+  31 MiB (the 3.7 MB binary is the only layer on top of the base). TTS image: 152 MB → 72 MiB:
+  espeak-ng and its transitive shared libraries are copied flat into `/opt/libs` by `ldd` in the
+  builder stage and found via `LD_LIBRARY_PATH`, with pruned espeak data in `/opt/espeak-data`
+  (`ESPEAK_DATA_PATH`). Consequences: no shell/`id`/`sh` inside containers (compose `healthcheck`
+  and `docker compose run <svc> --probe` invoke the binary directly; container `user:` config is
+  inspected instead of `docker exec id`); `AUTO_DOWNLOAD` bootstrap moved from the shell entrypoint
+  into the binary's `--serve` path (same behavior: verify checksums, zero network when present,
+  `AUTO_DOWNLOAD=false` fails with exit 2 if missing).
+* **No BuildKit-only features**: `RUN --mount=type=cache` was removed from both Dockerfiles so
+  plain `docker build` / `docker compose build` works with legacy Docker engines (reported on
+  NanoPi M5: "the --mount option requires BuildKit"). Build caching is therefore provided only by
+  Docker's normal layer cache.
 * **In-container provisioning**: the default `docker compose up -d --build` must provision models
   without manual steps, so the binaries carry a small rustls-based fetcher (no curl in image,
   no ca-certificates package). `--serve` itself never touches the network.

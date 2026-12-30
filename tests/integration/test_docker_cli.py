@@ -35,11 +35,8 @@ def docker(*args: str, timeout: int = 300) -> subprocess.CompletedProcess:
 
 def wait_healthy(container: str, timeout: float = 180.0) -> bool:
     deadline = time.time() + timeout
+    binary = BINARIES["tinyasr"] if "tinyasr" in container else BINARIES["paradee"]
     while time.time() < deadline:
-        r = docker("exec", container, "/bin/sh", "-c", "true", timeout=30)
-        if r.returncode != 0:
-            return False
-        binary = BINARIES["tinyasr"] if "tinyasr" in container else BINARIES["paradee"]
         r = docker("exec", container, binary, "--healthcheck", timeout=30)
         if r.returncode == 0:
             return True
@@ -129,8 +126,7 @@ def test_compose_services_running_and_healthy():
     assert r.stdout.strip() == "healthy", f"wyoming-tinyasr status: {r.stdout!r} {r.stderr}"
     r = docker("inspect", "-f", "{{.State.Health.Status}}", "wyoming-paradee")
     assert r.stdout.strip() == "healthy", f"wyoming-paradee status: {r.stdout!r} {r.stderr}"
-    # non-root runtime user
-    r = docker("exec", "wyoming-tinyasr", "id", "-u")
-    assert r.stdout.strip() not in ("0", "")
-    r = docker("exec", "wyoming-paradee", "id", "-u")
-    assert r.stdout.strip() not in ("0", "")
+    # non-root runtime user (distroless images have no shell or `id`, inspect the config instead)
+    for name in ("wyoming-tinyasr", "wyoming-paradee"):
+        user = docker("inspect", "-f", "{{.Config.User}}", name)
+        assert user.stdout.strip() not in ("", "0", "0:0", "root"), f"{name} runs as root: {user.stdout!r}"

@@ -13,6 +13,8 @@
 | `espeak-ng failed to initialize` | `espeak-ng-data` missing in the image (custom image build). Rebuild `wyoming-paradee` from this repo; the data directory is discovered at `/usr/lib/*-linux-gnu/espeak-ng-data` or via `ESPEAK_DATA_PATH`. |
 | `cannot bind 0.0.0.0:10300` | Port already in use on the host or inside a network. Change `TINYASR_PORT`/`PARADEE_PORT` in `.env`. |
 | `docker compose build` fails: `Cannot connect to the Docker daemon` on a podman-only machine | Start the podman API socket: `systemctl --user start podman.socket` (and enable it if needed). |
+| `the --mount option requires BuildKit` | This happened with an older Dockerfile that used `RUN --mount=type=cache`; it has been removed — pull/rebuild the current Dockerfiles. On very old engines you can also try `DOCKER_BUILDKIT=1`, but it is no longer required. |
+| `docker exec … sh` fails / `executable file not found` | The runtime images are distroless (no shell, no `id`). Use `docker logs`, `docker compose run --rm <svc> --probe …`, or `docker exec <ctr> /app/wyoming-tinyasr --healthcheck` / `/app/wyoming-paradee --healthcheck`. |
 
 ## Home Assistant does not list the engine/language
 
